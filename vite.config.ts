@@ -20,7 +20,7 @@ function pageEntries(): Plugin {
       for (const [path, [title, description]] of Object.entries(meta)) {
         const image = path === paths.conference ? conference.media.hero : site.hero
         const source = template.replace('</head>', `<title>${title}</title>
-    <link rel="icon" href="${conference.media.emblem}">
+    <link rel="icon" type="image/png" href="${site.icon}">
     <meta name="description" content="${description}">
     <meta property="og:title" content="${title}">
     <meta property="og:description" content="${description}">

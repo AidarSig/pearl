@@ -90,7 +90,7 @@ export const conference = {
   media: {
     hero: asset('images/hero-pearl-vertical.webp'),
     // TODO: заменить на чистый PNG/SVG.
-    emblem: asset('images/emblem-pearl.webp'),
+    emblem: asset('images/emblem-pearl-round.webp'),
     posterPreview: asset('images/poster-source.webp'),
   },
 } as const

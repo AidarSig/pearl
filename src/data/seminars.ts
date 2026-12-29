@@ -1,4 +1,4 @@
-import { site } from './site.ts'
+import { site, rubles } from './site.ts'
 
 export interface Seminar {
   id: string
@@ -9,7 +9,8 @@ export interface Seminar {
   shortSummary: string
   format: string
   location: string
-  priceLabel: 'Бесплатно'
+  price: number | null
+  priceLabel?: 'Бесплатно' | 'Уточняется' | null
   speaker: string
   programModules: string[]
   audience: string
@@ -18,13 +19,15 @@ export interface Seminar {
 
 export const seminarDefaults = {
   location: `Студия ${site.studioName}, ${site.address}`,
-  priceLabel: 'Бесплатно',
-} satisfies Pick<Seminar, 'location' | 'priceLabel'>
+  price: null,
+} satisfies Pick<Seminar, 'location' | 'price'>
 
 // TODO: внести подтверждённое расписание с использованием seminarDefaults.
 
 export const seminarText = {
-  title: 'Бесплатные семинары',
+  title: 'Семинары',
+  filters: { all:'Все', free:'Бесплатные', paid:'Платные' },
+  free:'Бесплатно', unknown:'Уточняется', demoPrice:'Пример цены',
   example: 'Пример программы · даты уточняются',
   columns: ['Дата и время','Тема семинара','Формат / Спикер','Стоимость','Программа'],
   program: 'Программа', audience: 'Для кого', speaker: 'Спикер', location: 'Место проведения',
@@ -38,15 +41,29 @@ const example = {
 }
 export const seminars: Seminar[] = [
   {
-    ...example, id: 'demo-care', slug:'foot-care', title:'Уход за сухой кожей стоп',
+    ...example, price:0, id: 'demo-care', slug:'foot-care', title:'Уход за сухой кожей стоп',
     audience:'Для мастеров педикюра и начинающих подологов',
     shortSummary:'Как подобрать текстуру средства и составить план домашнего ухода.',
     programModules:['Оценка состояния кожи перед процедурой','Сравнение текстур крема, воска и масла','Подбор средств для разных участков стопы','Рекомендации клиенту между визитами'],
   },
   {
-    ...example, id: 'demo-nails', slug:'nail-care', title:'Уход за ногтями и кутикулой',
+    ...example, price:1500, id: 'demo-nails', slug:'nail-care', title:'Уход за ногтями и кутикулой',
     audience:'Для мастеров маникюра и педикюра',
     shortSummary:'Как сочетать профессиональный уход с домашними процедурами.',
     programModules:['Состояние ногтевой пластины и кутикулы','Выбор геля, сыворотки и масла','Демонстрация последовательности нанесения','Разбор вопросов мастеров'],
   },
 ]
+
+export type SeminarFilter = keyof typeof seminarText.filters
+export const seminarFilters = Object.entries(seminarText.filters) as [SeminarFilter,string][]
+export function priceKind({price,priceLabel}: Pick<Seminar,'price'|'priceLabel'>) {
+  if (price === 0 || (price === null && priceLabel === seminarText.free)) return 'free'
+  return price !== null && price > 0 ? 'paid' : 'unknown'
+}
+export function seminarPrice(s: Seminar) {
+  if (priceKind(s)==='free') return seminarText.free
+  return s.price !== null && s.price > 0 ? rubles(s.price) : seminarText.unknown
+}
+export const showFilters = seminars.some(s=>priceKind(s)==='free') && seminars.some(s=>priceKind(s)==='paid')
+export const filterSeminars = (filter: SeminarFilter) =>
+  seminars.filter(s=>!showFilters || filter==='all' || priceKind(s)===filter)

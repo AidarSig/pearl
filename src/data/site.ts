@@ -3,7 +3,9 @@ import { paths } from './paths.ts'
 
 export const site = {
   brandName: 'Le Nom Professional',
-  altName: 'Леном',
+  icon: asset('favicon.png'),
+  // TODO: подтвердить ник или канал Татьяны.
+  telegram: 'https://t.me/+79110015918',
   regionLabel: 'Северо-Западный регион',
   roleLabel: 'Региональный представитель Северо-Западного региона',
   studioName: 'PodoLIVE',
@@ -14,19 +16,19 @@ export const site = {
   hero: asset('images/hero-main.webp'),
   homeBlocks: [
     { title: 'Каталог', to: paths.catalog },
-    { title: 'Расписание бесплатных семинаров', to: paths.seminars },
+    { title: 'Расписание семинаров', to: paths.seminars },
     { title: 'Конференция Леном', to: paths.conference },
   ],
 } as const
 
 export const ui = {
-  home: 'Главная', menu: 'Меню', close: 'Закрыть', call: 'Позвонить', callPerson: 'Позвонить Татьяне',
+  order: 'Заказать', home: 'Главная', menu: 'Меню', close: 'Закрыть', call: 'Позвонить', callPerson: 'Позвонить Татьяне',
   copy: 'Скопировать номер', copied: 'Номер скопирован', copyError: 'Выделите номер и скопируйте вручную',
   studio: 'Студия', representative: 'Региональный представитель', contact: 'Связь с представителем',
   next: 'Ближайшая конференция', hotel: 'Отель', unavailable: 'Страница не найдена',
   heroAlt: 'Жемчужина в раковине на фоне Финского залива и Лахта Центра',
   nav: ['Каталог', 'Семинары', 'Конференция'],
-  footer: ['Каталог', 'Бесплатные семинары', 'Конференция «Жемчужина Невы»'],
+  footer: ['Каталог', 'Семинары', 'Конференция «Жемчужина Невы»'],
   skip: 'К содержимому', backTop: 'Наверх',
   url: 'https://aidarsig.github.io',
 } as const

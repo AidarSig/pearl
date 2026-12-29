@@ -1,3 +1,6 @@
+import { CartControl } from '../components/Cart'
+import { useCart } from '../context/CartContext'
+import { cartText, itemDetails } from '../data/cart'
 import { useState } from 'react'
 import { ArrowUpRight, ArrowRight, Search, RotateCcw } from 'lucide-react'
 import { catalogCategories as categories, catalogItems as items, catalogText as t, type CatalogItem } from '../data/catalog'
@@ -10,6 +13,7 @@ function Photo({item,lazy=false}:{item:CatalogItem;lazy?:boolean}){
   return <span className="productImage">{item.image?<img src={item.image} alt={item.title} loading={lazy?'lazy':'eager'}/>:t.noImage}</span>
 }
 function Product({item,close}:{item:CatalogItem;close:()=>void}){
+  const {show}=useCart()
   return <Panel title={t.more} close={close}>
     <Photo item={item}/>
     <h2>{item.title}</h2>
@@ -18,6 +22,9 @@ function Product({item,close}:{item:CatalogItem;close:()=>void}){
       value && <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     <strong className="price">{price(item)}</strong>
     {item.volume?.includes('/') && <p className="note">{t.priceNote}</p>}
+    <div className="detailBuy"><CartControl item={item}/>
+      <button className="textLink" onClick={()=>{close();show(true)}}>{cartText.open}<ArrowRight/></button>
+    </div>
     {item.sourceUrl && <a className="textLink" target="_blank" rel="noreferrer" href={item.sourceUrl.replace(/^http:/,'https:')}>{t.source}<ArrowUpRight/></a>}
     <div className="order">{t.order}<br/>{contact}<ContactActions/></div>
   </Panel>
@@ -38,12 +45,15 @@ export function Catalog(){
       <button className="reset" title={t.reset} aria-label={t.reset} onClick={reset}><RotateCcw size={17}/></button>
     </div>
     <div className="products">{results.map((item,i)=>
-      <button key={item.id} className="product" onClick={()=>select(item)} aria-haspopup="dialog">
+      <article key={item.id} className="productRow">
+      <button className="product" onClick={()=>select(item)} aria-haspopup="dialog">
         <Photo item={item} lazy={i>=4}/>
         <span className="category">{category(item)}</span>
-        <strong>{item.title}</strong><span className="note">{[item.volume,item.sku].filter(Boolean).join(' · ')}</span>
+        <strong>{item.title}</strong><span className="note">{itemDetails(item)}</span>
         <span className="buy"><span className="price">{price(item)}</span><span>{t.more}<ArrowRight/></span></span>
-      </button>)}</div>
+      </button>
+      <CartControl item={item}/>
+      </article>)}</div>
     {!results.length && <div className="empty"><h2>{items.length?t.none:t.empty}</h2>
       {items.length?<button className="textLink" onClick={reset}>{t.reset}<RotateCcw/></button>:<ContactActions/>}</div>}
     {selected && <Product item={selected} close={()=>select(undefined)}/>}

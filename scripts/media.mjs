@@ -13,3 +13,17 @@ for (const [source, name, quality] of [
     .autoOrient().webp({ quality, effort: 6, smartSubsample: true }).toFile(path)
   console.log(path, width, height, size)
 }
+
+// Координаты относятся к оптимизированному снимку 1267 × 1280.
+// Обе маски вырезают исходные пиксели без дорисовки и растяжения.
+for (const [left, top, side, size, path] of [
+  [24, 22, 1232, 600, 'public/images/emblem-pearl-round.webp'],
+  [275, 320, 730, 128, 'public/favicon.png'],
+]) {
+  const r = size / 2
+  const mask = Buffer.from(`<svg width="${size}" height="${size}"><circle cx="${r}" cy="${r}" r="${r}"/></svg>`)
+  await sharp('public/images/emblem-pearl.webp')
+    .extract({ left, top, width: side, height: side }).resize(size)
+    .composite([{ input: mask, blend: 'dest-in' }])
+    .toFormat(path.endsWith('.png') ? 'png' : 'webp', {quality: 94}).toFile(path)
+}
