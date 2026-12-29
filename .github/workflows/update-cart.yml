@@ -1,0 +1,29 @@
+name: Apply verified cart release
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/update-cart.yml']
+permissions:
+  contents: write
+jobs:
+  update:
+    if: github.actor == 'AidarSig' && github.repository == 'AidarSig/pearl'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - name: Apply checked files to matching release only
+        run: |
+          test -f update.zip || exit 0
+          test "$(git rev-parse --short=7 HEAD^)" = c874e2c
+          echo '3096c5012e3ae7c5b56a848fe51ebf7ed7ac2091217c83408c5b51f8764d2b12  update.zip' | sha256sum --check
+          echo '42bce17759f4cfd54faa3a22a24e639950d1d367176d8ba7bba9146e63231fc3  pearl.zip' | sha256sum --check
+          unzip -qo update.zip
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add src public/favicon.png public/images/emblem-pearl-round.webp scripts/media.mjs tests/routes.spec.ts vite.config.ts README.md MEDIA.md DESIGN.md
+          git rm update.zip
+          git diff --cached --check
+          git commit -m 'Add persistent shopping cart, delivery choices, seminar pricing, tests and round emblems'
+          git push origin HEAD:main
