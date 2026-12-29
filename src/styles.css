@@ -1,0 +1,417 @@
+@import 'tailwindcss' source('./');
+@import '@fontsource/cormorant-garamond/cyrillic-500.css';
+@import '@fontsource/cormorant-garamond/latin-500.css';
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20, U+A0, U+301, U+401-40C, U+40E-44F, U+451-45C, U+45E-45F, U+490-491, U+4B0-4B1, U+2116;
+}
+
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/onest/files/onest-latin-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+D, U+20-7E, U+A0-A3, U+A5, U+A7-AB, U+AE-B4, U+B6-FF, U+131, U+152-153, U+1D5-1D8, U+1DB-1DC, U+2BB-2BC, U+2C6, U+2DA, U+2DC, U+300-304, U+308-309, U+323, U+329, U+1EA0-1EA1, U+1EA4-1EAD, U+1EB8-1EB9, U+1EBE-1EC7, U+1ECC-1ECD, U+1ED0-1ED9, U+2009, U+2013-2014, U+2018-201A, U+201C-201E, U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212;
+}
+
+@font-face {
+  font-family: 'Onest Variable';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url(@fontsource-variable/onest/files/onest-latin-ext-wght-normal.woff2) format('woff2-variations');
+  unicode-range: U+20BD;
+}
+
+:root {
+  --paper: #faf8f4;
+  --surface: #ffffff;
+  --accent: #033824;
+  --brass: #bb9c63;
+  --ink: #152920;
+  --muted: #575d5d;
+  --line: #dbd3c6;
+  --rule: 1px solid var(--line);
+  --radius: 2px;
+  --columns: 4;
+  --padding: 20px;
+  --gutter: 12px;
+  --display: 500 52px/54px var(--font-serif);
+  --heading: 500 40px/42px var(--font-serif);
+  --section: 500 32px/36px var(--font-serif);
+  --body: 400 16px/24px var(--font-sans);
+  --price: 500 18px/24px var(--font-sans);
+  --label: 500 14px/20px var(--font-sans);
+  --index: 500 12px/16px var(--font-sans);
+  --tracking-display: -1.3px;
+  --tracking-heading: -0.8px;
+  --tracking-section: -0.4px;
+  --tracking-price: -0.2px;
+  --tracking-index: 1px;
+}
+
+@media (min-width: 960px) {
+  :root {
+    --columns: 12;
+    --padding: 72px;
+    --gutter: 24px;
+    --display: 500 104px/104px var(--font-serif);
+    --heading: 500 72px/76px var(--font-serif);
+    --section: 500 48px/52px var(--font-serif);
+    --body: 400 18px/28px var(--font-sans);
+    --price: 500 22px/28px var(--font-sans);
+    --label: 500 16px/24px var(--font-sans);
+    --index: 500 13px/18px var(--font-sans);
+    --tracking-display: -3px;
+    --tracking-heading: -1.6px;
+    --tracking-section: -0.8px;
+    --tracking-price: -0.3px;
+    --tracking-index: 1.2px;
+  }
+}
+
+@theme inline {
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Onest Variable', Arial, sans-serif;
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-accent: var(--accent);
+  --color-brass: var(--brass);
+  --color-muted: var(--muted);
+}
+
+
+:root { --mast:84px; --section-gap:clamp(64px,7vw,100px); --ease:cubic-bezier(.22,1,.36,1) }
+html {scroll-padding-top:calc(var(--mast) + 12px)}
+body {background:var(--paper);color:var(--ink);font:var(--body);-webkit-font-smoothing:antialiased}
+.wrap {width:min(100%,1440px);padding-inline:var(--padding);margin:auto}
+.content {padding-block:var(--section-gap);min-height:65svh}
+h1,h2,h3,.date,.portalTitle,blockquote {font:var(--heading);letter-spacing:var(--tracking-heading);color:var(--accent);text-wrap:balance}
+h2,.date {font:var(--section);letter-spacing:var(--tracking-section)}
+h3,.portalTitle {font:500 clamp(29px,2.4vw,36px)/1.08 var(--font-serif);letter-spacing:-.6px}
+button,a {cursor:pointer;touch-action:manipulation}
+a,button {transition:color .2s,background-color .2s,border-color .2s}
+button:focus-visible,a:focus-visible,input:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+svg.lucide {stroke-width:1.5;flex:none}
+button svg,a svg {transition:transform .28s var(--ease)}
+a:hover .lucide-arrow-up-right {transform:translate(3px,-3px)}
+a:hover .lucide-arrow-right,button:hover .lucide-arrow-right {transform:translateX(4px)}
+.skip {position:fixed;z-index:10;left:8px;top:-100px;background:white;padding:10px}
+.skip:focus {top:6px}
+header {position:sticky;z-index:5;top:0;background:var(--paper);border-bottom:var(--rule)}
+.mast,.brand,.mast nav,.phone,.button,.textLink,.actions,.kicker,.panelTop,.anchors,.buy,.buy>span,.catalogTitle,.filters,.tabs,.filters label,.booking {display:flex;align-items:center}
+.mast {height:calc(var(--mast) - 1px);gap:clamp(28px,4vw,68px)}
+.brand {gap:12px;color:var(--accent);font:500 27px/1 var(--font-serif);letter-spacing:-.7px;width:fit-content}
+.brand small {display:block;font:400 12px/1.35 var(--font-sans);letter-spacing:.35px;margin-top:3px}
+.mast nav {margin-left:auto;gap:clamp(20px,3vw,48px);font:var(--label);font-weight:400}
+.mast nav a {line-height:38px;border-bottom:1px solid transparent}
+.mast nav a.active,.mast nav a:hover {border-color:var(--accent)}
+.phone {display:inline-flex;gap:9px;font:500 16px/1.4 var(--font-sans);white-space:nowrap;color:var(--accent)}
+.mast>.phone {border-left:var(--rule);padding-left:clamp(24px,3vw,48px)}
+.burger,.panelTop button,.foot button,.reset {display:grid;place-items:center;width:44px;height:44px}
+.burger {display:none}
+footer {border-top:var(--rule);background:#f4f1e9}
+.foot {display:grid;grid-template-columns:1.1fr 1fr 1fr auto;padding-block:54px;font-size:15px;line-height:2;gap:24px}
+.foot p {margin:14px 0 0 47px}
+.foot address {font-style:normal}
+.foot nav {display:grid;justify-items:start}
+.foot nav a:hover,.phone:hover,.textLink:hover {text-decoration:underline;text-underline-offset:5px}
+.foot button {border:var(--rule)}
+.note,small,dt {color:var(--muted);font:400 14px/1.5 var(--font-sans)}
+.kicker {font:400 15px/1.45 var(--font-sans);gap:14px;color:var(--accent);letter-spacing:.12px}
+.kicker:before {content:'';flex:none;width:40px;height:1px;background:var(--brass)}
+.actions {gap:12px 24px;flex-wrap:wrap;margin-top:24px}
+.button,.textLink {width:fit-content;display:inline-flex;gap:10px;justify-content:center;min-height:44px;font:500 15px/1.3 var(--font-sans);color:var(--accent)}
+.button {color:white;background:var(--accent);border-radius:var(--radius);padding:14px 21px;min-height:50px}
+.button:hover {background:#20533d}
+.button svg,.textLink svg,.buy svg {width:18px;height:18px}
+.toast:not(:empty) {position:fixed;z-index:8;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:14px 18px;font-size:14px;width:max-content;max-width:90vw}
+dialog[open] {position:fixed;inset:0;margin:0 0 0 auto;width:min(100%,540px);max-width:100%;height:100dvh;max-height:none;background:transparent;color:inherit;overscroll-behavior:contain}
+dialog::backdrop {background:#0b211a59}
+.panel {min-height:100%;background:var(--paper);padding:0 32px 48px}
+.panelTop {position:sticky;top:0;background:var(--paper);justify-content:space-between;border-bottom:var(--rule);height:68px;font-size:15px;z-index:1}
+.panelTop button {margin-right:-10px}
+.menuPanel nav {display:grid;margin-bottom:32px}
+.menuPanel nav a {font:var(--section);border-bottom:var(--rule);padding-block:20px}
+.menuPanel nav .active {color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px}
+
+/* Обложка */
+.front {display:flex;flex-direction:column;min-height:calc(100svh - var(--mast));border-bottom:var(--rule)}
+.hero {background:var(--paper);position:relative;isolation:isolate;flex:1;display:grid;min-height:clamp(455px,37vw,620px)}
+.hero picture,.hero:after,.hero img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 61%;z-index:-2}
+@media(min-width:701px) {
+  .hero img {width:auto;left:auto;max-width:100%;object-position:72% 45%;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+}
+@media(min-width:961px) and (max-height:840px) {
+  .hero {min-height:425px}
+  .front .hero h1 {font-size:clamp(82px,12.5vh,106px)}
+  .front .portals a {padding-block:20px;row-gap:8px}
+}
+.hero:after {content:'';z-index:-1;background:linear-gradient(90deg,#faf8f4eb,#faf8f49e 34%,#faf8f400 70%)}
+.hero h1 {font:500 clamp(90px,8.5vw,130px)/.89 var(--font-serif);letter-spacing:-.045em;max-width:5.5em;margin:28px 0}
+.hero p {font-size:21px;color:var(--accent)}
+.portals,.contacts,.steps,.tickets {display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.portals {margin-block:0;grid-template-columns: .95fr 1.17fr 1fr}
+.portals a {display:grid;position:relative;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;align-items:start;padding:30px 32px 34px;border-top:1px solid transparent;gap:12px;color:var(--accent)}
+.portals a+a,.contacts>*+* {border-left:var(--rule)}
+.serial {font:500 19px/1.2 var(--font-sans);color:var(--brass);letter-spacing:.4px}
+.portals svg {width:28px;height:28px}
+.portalTitle,.portals .note {grid-column:1/-1}
+.portals .note {font-size:15px}
+.portals a:hover,.seminarRow:hover:not(.labels){background:#f1eee5;border-top-color:var(--brass)}
+.contacts {padding-block:var(--section-gap)}
+.contacts>* {padding-inline:28px}
+.contacts p {margin:16px 0 10px;font:500 26px/1.25 var(--font-serif)}
+.contacts .phone {font:inherit}
+.contacts .actions {gap:12px 15px;margin-top:12px}
+.contacts .button {padding-inline:15px}
+.contacts .textLink {font-size:14px}
+@media(min-width:961px){
+  .contacts>:first-child,.portals a:first-child{padding-left:0}
+  .contacts>:last-child,.portals a:last-child{padding-right:0}
+}
+
+/* Каталог */
+.catalogTitle {justify-content:space-between;gap:14px;align-items:baseline}
+.catalogTitle span {font:var(--label);color:var(--muted)}
+.filters {margin:42px 0 32px;border-bottom:var(--rule);font-size:14px;gap:8px}
+.tabs {gap:20px;overflow:auto;scrollbar-width:thin;flex:1}
+.tabs button {white-space:nowrap;height:54px;color:var(--muted);border-bottom:2px solid transparent}
+.tabs button[aria-pressed=true],.tabs button:hover {border-color:var(--accent);color:var(--accent)}
+.filters label {gap:10px;padding-left:16px;border-left:var(--rule)}
+.filters input {width:136px;min-height:32px}
+.reset {margin-right:-8px}
+.products {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px var(--gutter)}
+.product {text-align:left;display:flex;flex-direction:column;border-bottom:var(--rule);padding-bottom:16px}
+.product:hover {border-color:var(--brass)}
+.productImage {position:relative;display:grid;place-items:center;aspect-ratio:4/5;width:100%;background:#f1eee8;font:var(--section)}
+.productImage img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;min-height:0}
+.product .category {line-height:1.35;margin:18px 0 7px;font-size:13px;color:var(--muted)}
+.product strong {font:500 19px/1.25 var(--font-sans);margin-bottom:6px}
+.product .note {margin-bottom:20px}
+.buy {margin-top:auto;justify-content:space-between;width:100%;color:var(--accent);gap:8px;flex-wrap:wrap}
+.buy>span+span {gap:6px;font-size:14px}
+.price {font:var(--price);letter-spacing:var(--tracking-price)}
+.panel .productImage {height:min(40svh,380px);margin:24px 0;aspect-ratio:auto}
+.panel h2 {font-size:36px;line-height:1.1}
+.panel p {margin-top:12px;font-size:16px;line-height:1.5}
+dl {margin-block:22px}
+dl>div {display:flex;gap:20px;justify-content:space-between;align-items:baseline;border-top:var(--rule);padding-block:12px;font-size:16px}
+dd {text-align:right}
+.panel .price {display:block;font-size:26px}
+.order {margin-top:18px;border-top:var(--rule);padding-top:22px}
+.empty {margin-block:50px}
+/* Обучение */
+.seminars h1,.detail h1 {margin:20px 0}
+.registry {margin-block:64px;border-bottom:var(--rule)}
+.seminarRow {display:grid;grid-template-columns:1.05fr 2.2fr 1fr .8fr .8fr;align-items:center;gap:22px;border-top:var(--rule);padding:36px 0;font-size:16px}
+.seminarRow.labels {padding:16px 0;color:var(--muted);font-size:14px}
+.seminarRow>:last-child {justify-self:end}
+.seminarRow div small {color:var(--accent)}
+.seminarRow small {display:block;margin-top:8px}
+.seminarRow h2 {font-size:34px;line-height:1.12}
+.booking {gap:24px;flex-wrap:wrap}
+.booking p {margin-left:auto}
+.booking .actions {margin:0}
+.split,.venues,.option,.deadline {display:grid;grid-template-columns:1fr 2fr;gap:5%}
+.detail .kicker {margin-top:42px}
+.detail .split {grid-template-columns: .92fr 1.08fr;margin-top:56px}
+.detail dl {margin:0}
+.detail dt {min-width:28%}
+.detail ol {margin:24px 0 36px}
+.detail li,#program li {display:flex;align-items:baseline;gap:24px;padding-block:20px;border-top:var(--rule)}
+.detail li:last-child {border-bottom:var(--rule)}
+
+/* Конференция */
+.anchors {min-height:60px;justify-content:center;gap:40px;border-bottom:var(--rule);font-size:15px}
+.anchors a {padding-block:14px}
+.anchors a:hover {color:var(--accent);text-decoration:underline;text-underline-offset:5px}
+.poster {display:grid;grid-template-columns:1.3fr 1fr;gap:6%;align-items:center;padding:56px 0 40px}
+.poster h1 {font:var(--display);line-height:.92;letter-spacing:var(--tracking-display);max-width:6.4em;margin:28px 0 20px}
+.subtitle {font-size:22px;max-width:440px;line-height:1.4;text-wrap:balance}
+.date {margin:36px 0 10px}
+.tagline {margin-top:18px;font-size:15px;letter-spacing:.5px;color:var(--muted)}
+.poster figure {position:relative}
+.pearl {width:100%;aspect-ratio: .94;object-fit:cover;object-position:center bottom}
+.emblem {width:20%;position:absolute;top:6%;left:5%;aspect-ratio:1;object-fit:contain}
+.poster figcaption {margin-top:5px;display:flex;justify-content:flex-end}
+.poster figcaption a {font-size:14px;font-weight:400}
+.highlights {display:grid;grid-template-columns:repeat(4,1fr);border-top:var(--rule);padding-block:32px;font-size:16px;line-height:1.5}
+.highlights li {padding-inline:28px;text-wrap:balance}
+.highlights li+li {border-left:var(--rule)}
+.highlights li:first-child{padding-left:0}
+.eventSection {padding-block:var(--section-gap);border-top:var(--rule)}
+.eventSection h2,.registration>h3 {font:var(--heading);letter-spacing:var(--tracking-heading)}
+.eventSection p {font-size:16px;line-height:1.55;color:var(--muted);margin-top:10px}
+#program li {padding-block:28px;gap:38px}
+#program li:first-child {padding-top:0;border:0}
+#program li:last-child {padding-bottom:0}
+#program .serial,.steps .serial {font:500 46px/1 var(--font-serif)}
+.tickets {margin:44px 0;border-block:var(--rule)}
+.tickets>div {padding:32px;position:relative}
+.tickets>div+div {border-left:var(--rule)}
+.tickets>div:nth-child(2):before {content:'';position:absolute;inset:-1px 0 auto;height:2px;background:var(--accent)}
+.tickets strong {display:block;font:500 36px/1.3 var(--font-sans);letter-spacing:-1px;margin-block:18px 24px;color:var(--accent)}
+.tickets li {font-size:16px;line-height:1.5;padding:12px 0;border-top:var(--rule)}
+.option,.deadline {padding:32px 0;grid-template-columns:1fr 1.2fr;border-bottom:var(--rule)}
+.option strong {font:var(--price)}
+.registration {margin-top:var(--section-gap)}
+.steps {margin:36px 0;gap:48px}
+.steps li {position:relative}
+.steps svg {position:absolute;right:0;top:12px}
+.steps p {font-size:18px;color:var(--ink);margin-bottom:8px}
+.registration strong {font:500 30px/1.15 var(--font-serif);display:block;color:var(--accent);margin-top:6px}
+.deadline {border-top:1px solid var(--brass);align-items:center}
+.deadline p {margin:0}
+.quote {margin:var(--section-gap) auto 0;text-align:center;max-width:820px}
+blockquote {font:500 36px/1.2 var(--font-serif);letter-spacing:-.4px}
+.quote .actions {justify-content:center}
+.quote p {margin-top:24px}
+.venues {grid-template-columns:1.5fr 1fr;margin-top:42px}
+.venues>div+div {border-left:var(--rule);padding-left:12%}
+.venues .phone {margin-top:16px}
+@media(max-width:1250px){
+  .filters {flex-wrap:wrap}
+  .tabs {order:2;flex-basis:100%}
+  .filters label {border:0;padding:0;flex:1}
+  .filters input {width:100%}
+  .products {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .split {grid-template-columns:1fr 1.65fr}
+  .eventSection h2 {font-size:55px}
+  .tickets>div {padding:22px}
+  .poster h1 {font-size:8vw}
+  .portalTitle {font-size:29px}
+  .seminarRow {gap:12px}
+}
+@media(max-width:960px){
+  :root {--mast:68px;--section-gap:56px}
+  .mast nav,.mast>.phone {display:none}
+  .mast {justify-content:space-between}
+  .burger {display:grid;margin-right:-10px}
+  .brand {font-size:24px;gap:9px}
+  .brand svg {width:29px}
+  .brand small {font-size:11px}
+  .foot {grid-template-columns:1fr 1fr;position:relative}
+  .foot button {position:absolute;right:20px;bottom:40px}
+  .foot p {margin-left:38px}
+  .hero h1 {font-size:80px}
+  .kicker {font-size:13px;gap:10px}
+  .kicker:before {width:26px}
+  .portals a,.contacts>* {padding:22px 15px}
+  .portalTitle {font-size:26px}
+  .portals .note {font-size:13px}
+  .products {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seminarRow {grid-template-columns:1fr 1.7fr 1fr 1fr;gap:18px}
+  .seminarRow.labels {display:none}
+  .seminarRow>:last-child {grid-column:4}
+  .split,.detail .split,.option,.deadline,.venues {grid-template-columns:1fr;gap:28px}
+  .poster h1 {font-size:64px}
+  .poster {gap:4%}
+  .emblem {left:6%}
+  .highlights li {padding-inline:14px}
+  .eventSection h2 {font:var(--heading)}
+  .tickets>div {padding:20px 14px}
+  .tickets strong {font-size:28px}
+  .tickets h3 {font-size:24px}
+  .tickets li {font-size:14px}
+  .venues>div+div {border:0;border-top:var(--rule);padding:28px 0 0}
+  .steps {gap:24px}
+  .quote blockquote {font-size:30px}
+}
+@media(max-width:700px){
+  .front {min-height:calc(100svh - var(--mast))}
+  .hero {min-height:435px;align-items:start}
+  .hero .wrap {margin-top:0;padding-top:34px}
+  .hero img {object-position:center 73%}
+  .hero:after {background:linear-gradient(180deg,#faf8f4ed,#faf8f4bd 37%,#faf8f400 66%)}
+  .hero h1 {font-size:clamp(54px,16vw,76px);margin:18px 0 14px}
+  .hero p {font-size:16px}
+  .hero .kicker {max-width:295px;text-wrap:balance}
+  .portals,.contacts,.steps,.tickets,.poster,.foot {grid-template-columns:1fr}
+  .portals a {grid-template-columns:26px 1fr 24px;grid-template-rows:auto auto;gap:5px 12px;padding:17px 0;align-items:baseline}
+  .portals a+a,.contacts>*+* {border-left:0;border-top:var(--rule)}
+  .portals .serial {font-size:14px}
+  .portals svg {grid-column:3;grid-row:1/3;align-self:center;width:22px}
+  .portalTitle,.portals .note {grid-column:2}
+  .portals .note {font-size:12px}
+  .contacts {padding-block:32px}
+  .contacts>* {padding:24px 0}
+  .contacts p {font-size:24px;margin-top:12px}
+  .foot {padding-block:34px;font-size:14px}
+  .foot nav a {line-height:2.6}
+  .foot button {top:32px}
+  .foot p {margin-top:6px}
+  .actions {gap:8px 14px;margin-top:18px}
+  .button,.textLink {font-size:14px;gap:7px}
+  .button {padding-inline:13px;min-height:46px}
+  .content {padding-top:38px}
+  .catalogTitle {display:block}
+  .catalogTitle h1 {font-size:clamp(32px,10.2vw,40px);text-wrap:wrap}
+  .filters input {font-size:16px}
+  .catalogTitle span {display:block;margin-top:12px}
+  .filters {margin:22px 0 24px}
+  .filters label {border-bottom:var(--rule);height:44px}
+  .tabs {scrollbar-width:none;gap:22px}
+  .tabs button {height:45px}
+  .products {row-gap:28px}
+  .product strong {font-size:16px;overflow-wrap:anywhere;hyphens:auto}
+  .product .category {font-size:12px;line-height:1.3;margin:10px 0 6px}
+  .product .note {font-size:13px;margin-bottom:12px}
+  .buy {align-items:start;gap:4px;flex-direction:column}
+  .buy>span+span {font-size:12px;gap:10px}
+  .panel {padding-inline:20px}
+  .panel h2 {font-size:30px}
+  .seminars .kicker {text-wrap:balance}
+  .seminarRow>span:nth-child(3){text-align:right}
+  .registry {margin:36px 0 44px}
+  .seminarRow {grid-template-columns:1fr auto;gap:14px;padding-block:24px;font-size:14px;align-items:start}
+  .seminarRow div {grid-row:1;grid-column:1/-1}
+  .seminarRow h2 {font-size:28px}
+  .seminarRow small {font-size:13px;margin-top:4px}
+  .seminarRow>:last-child {grid-column:2;min-height:28px}
+  .seminarRow>:nth-child(4) {line-height:28px}
+  .booking {display:block}
+  .booking p {margin:14px 0}
+  .detail .split {margin-top:32px}
+  .detail dl>div {font-size:15px;gap:12px}
+  .detail dl dd {text-wrap:balance}
+  .detail .kicker {margin-top:22px}
+  .anchors {gap:0;justify-content:space-between;font-size:clamp(11px,3.2vw,14px);min-height:50px}
+  .poster {padding:36px 0 20px;gap:26px}
+  .poster h1 {font-size:clamp(52px,15vw,70px);margin:22px 0 16px}
+  .poster .subtitle {font-size:18px}
+  .date {margin:24px 0 4px}
+  .poster .actions {gap:4px 12px}
+  .poster .textLink,.poster .button {font-size:13px}
+  .pearl {aspect-ratio:1.15}
+  .emblem {width:18%}
+  .highlights {grid-template-columns:1fr 1fr;gap:16px 0;font-size:13px;padding-block:24px}
+  .highlights li:nth-child(odd) {border:0;padding-left:0}
+  .highlights li:nth-child(even) {padding-right:0}
+  #program li {gap:15px;padding-block:20px}
+  #program .serial,.steps .serial {font-size:32px}
+  .eventSection h3 {font-size:26px}
+  .eventSection p {font-size:15px}
+  .tickets {margin:28px 0 0}
+  .tickets>div {padding:24px 0}
+  .tickets>div+div {border:0;border-top:var(--rule)}
+  .tickets strong {margin:10px 0}
+  .tickets li {border:0;padding:4px 0}
+  .option,.deadline {gap:14px;padding-block:24px}
+  .registration>h3 {font:var(--section)}
+  .steps {margin:26px 0;gap:22px}
+  .steps li {padding-left:48px}
+  .steps .serial {position:absolute;left:0;top:-3px}
+  .steps svg {display:none}
+  .steps p {margin:0 0 4px}
+  .registration strong {font-size:28px}
+  .quote blockquote {font-size:26px}
+  .quote .actions {flex-direction:column;gap:6px}
+  .venues {margin-top:28px}
+}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{transition:none!important}}

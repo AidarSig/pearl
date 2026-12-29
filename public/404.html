@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <script>
+    const base = '/pearl/'
+    if (location.pathname.startsWith(base) && location.pathname !== base) {
+      const route = location.pathname.slice(base.length) + location.search + location.hash
+      location.replace(base + '?__route=' + encodeURIComponent(route))
+    }
+  </script>
+</head>
+<body></body>
+</html>

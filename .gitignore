@@ -1,0 +1,9 @@
+node_modules/
+dist/
+input/
+.DS_Store
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*
+temp/
