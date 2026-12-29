@@ -1,0 +1,26 @@
+name: Import verified project sources
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/import.yml']
+permissions:
+  contents: write
+jobs:
+  import:
+    if: github.actor == 'AidarSig' && github.repository == 'AidarSig/pearl'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release and commit source files
+        run: |
+          test -f project.zip || exit 0
+          echo 'f8f9dd41b126ac04d7ab81142661e456a8d19a3857fad59148b9700c9d16effe  project.zip' | sha256sum --check
+          unzip -qn project.zip
+          test "$(find public/images -name '*.webp' | wc -l)" = 49
+          test ! -d input
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add public src scripts tests .gitignore .nvmrc package.json package-lock.json index.html vite.config.ts tsconfig.json playwright.config.ts README.md MEDIA.md DESIGN.md
+          git rm project.zip
+          git commit -m 'Track Le Nom Professional source, tests and 49 local WebP assets'
+          git push origin HEAD:main
