@@ -82,7 +82,34 @@ test('Выпуск сайта', async ({page,baseURL,context}, info)=>{
   await page.evaluate(()=>Promise.all(Array.from(document.images,img=>{img.loading='eager';return img.decode()})))
   await go(paths.catalog,'catalog')
   expect(await page.locator('.productImage').evaluateAll(nodes=>new Set(nodes.map(n=>n.clientHeight)).size)).toBe(1)
-  await page.locator('.tabs button').last().click()
+  // При смене категории у карточки меняются соседи, а с ними и высота подписей.
+  for (const tab of await page.locator('.tabs button').all()) {
+    await tab.click()
+    await expect(tab).toHaveAttribute('aria-pressed','true')
+    const issues=await page.locator('.products').evaluate(async grid=>{
+      const errors:string[]=[]
+      const lines=new Map<number,number[]>()
+      for(const img of grid.querySelectorAll('img')) img.loading='eager'
+      await Promise.all([...grid.querySelectorAll('img')].map(img=>img.decode()))
+      for(const card of grid.querySelectorAll('article')){
+        const box=card.getBoundingClientRect()
+        const frame=card.querySelector('.productImage')!.getBoundingClientRect()
+        const img=card.querySelector('img')
+        const photo=img?.getBoundingClientRect()
+        if(Math.abs(frame.width*1.25-frame.height)>1 || (img && photo &&
+           (getComputedStyle(img).objectFit!=='cover' || photo.left>frame.left+1 || photo.right<frame.right-1 ||
+            photo.top>frame.top+1 || photo.bottom<frame.bottom-1))) errors.push('Фото '+img?.alt)
+        const tops=['.productImage','.category','strong','.note','.price','.buy span+span',':scope > :last-child']
+          .map(selector=>card.querySelector(selector)!.getBoundingClientRect().top)
+        const first=lines.get(box.top)
+        if(!first) lines.set(box.top,tops)
+        else if(tops.some((top,i)=>Math.abs(top-first[i]!)>1)) errors.push('Ряд '+img?.alt+' '+tops+' / '+first)
+        if(card.scrollWidth>card.clientWidth+1) errors.push('Ширина '+img?.alt)
+      }
+      return errors
+    })
+    expect(issues,await tab.innerText()).toEqual([])
+  }
   await expect(page.locator('.product')).toHaveCount(13)
   await page.locator('input').fill('zzzz')
   await expect(page.locator('.empty')).toBeVisible()
