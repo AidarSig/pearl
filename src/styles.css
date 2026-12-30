@@ -186,17 +186,27 @@ dialog::backdrop {background:#0b211a59}
 .filters label {gap:10px;padding-left:16px;border-left:var(--rule)}
 .filters input {width:136px;min-height:32px}
 .reset {margin-right:-8px}
-.products {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px var(--gutter)}
-.product {text-align:left;display:flex;flex-direction:column;border-bottom:var(--rule);padding-bottom:16px}
-.product:hover {border-color:var(--brass)}
+.products {--row-space:44px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--gutter);margin-bottom:calc(-1 * var(--row-space))}
+.productRow {display:flex;flex-direction:column;min-width:0;margin-bottom:var(--row-space)}
+.product {text-align:left;display:flex;flex-direction:column;flex:1;min-width:0;padding-bottom:12px}
+/* Одна группа строк для всех карточек ряда, в том числе после фильтрации. */
+@supports (grid-template-rows:subgrid) {
+  .productRow,.product {display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid}
+  .productRow {grid-row:span 6}
+  .product {grid-row:span 5;align-items:start}
+}
 .productImage {position:relative;display:grid;place-items:center;aspect-ratio:4/5;width:100%;background:#f1eee8;font:var(--section)}
 .productImage img {position:absolute;inset:0;width:100%;height:100%;object-fit:contain;min-height:0}
+.product .productImage {overflow:hidden;flex:none}
+.product .productImage img {object-fit:cover}
 .product .category {line-height:1.35;margin:18px 0 7px;font-size:13px;color:var(--muted)}
-.product strong {font:500 19px/1.25 var(--font-sans);margin-bottom:6px}
+.product strong {font:500 19px/1.25 var(--font-sans);margin-bottom:6px;text-wrap:pretty;overflow-wrap:anywhere}
 .product .note {margin-bottom:20px}
 .buy {margin-top:auto;justify-content:space-between;width:100%;color:var(--accent);gap:8px;flex-wrap:wrap}
 .buy>span+span {gap:6px;font-size:14px}
-.price {font:var(--price);letter-spacing:var(--tracking-price)}
+.price {font:var(--price);letter-spacing:var(--tracking-price);font-variant-numeric:tabular-nums}
+.product .priceOnRequest {font:var(--label);line-height:24px}
+@media(min-width:960px){.product .priceOnRequest {line-height:28px}}
 .panel .productImage {height:min(40svh,380px);margin:24px 0;aspect-ratio:auto}
 .panel h2 {font-size:36px;line-height:1.1}
 .panel p {margin-top:12px;font-size:16px;line-height:1.5}
@@ -359,9 +369,9 @@ blockquote {font:500 36px/1.2 var(--font-serif);letter-spacing:-.4px}
   .filters label {border-bottom:var(--rule);height:44px}
   .tabs {scrollbar-width:none;gap:22px}
   .tabs button {height:45px}
-  .products {row-gap:28px}
-  .product strong {font-size:16px;overflow-wrap:anywhere;hyphens:auto}
-  .product .category {font-size:12px;line-height:1.3;margin:10px 0 6px}
+  .products {--row-space:28px}
+  .product strong {font-size:15.5px;line-height:20px;letter-spacing:-.2px;text-wrap:balance}
+  .product .category {font-size:12px;line-height:1.3;text-wrap:balance;margin:10px 0 6px}
   .product .note {font-size:13px;margin-bottom:12px}
   .buy {align-items:start;gap:4px;flex-direction:column}
   .buy>span+span {font-size:12px;gap:10px}
@@ -445,8 +455,6 @@ blockquote {font:500 36px/1.2 var(--font-serif);letter-spacing:-.4px}
 }
 
 /* Заказ */
-.productRow {display:flex;flex-direction:column;min-width:0}
-.productRow .product {flex:1;border:0;padding-bottom:12px}
 .addItem,.stepper,.detailBuy,.cartDock button,.lineControls,.stepper button,.trash,.cartSummary>div {
   display:flex;align-items:center;justify-content:center;color:var(--accent)
 }
