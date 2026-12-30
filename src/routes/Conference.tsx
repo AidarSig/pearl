@@ -88,7 +88,7 @@ function Venue(){
         <div className="actions"><a className="button" href={e.mapsUrl} target="_blank" rel="noreferrer"><MapPin/>{e.maps}</a>
           <a className="textLink" href="#stay">{e.back}</a></div>
       </div>
-      <div><h3>{site.studioName}</h3><p>{site.address}</p><p className="note">{e.studio} · {site.contactPerson}</p><PhoneLink/></div>
+      <div><h3>{site.studioName}</h3><p>{site.address}</p><PhoneLink studio/><p className="note">{e.studio} · {site.contactPerson}</p><PhoneLink/></div>
     </div>
   </section>
 }

@@ -28,7 +28,7 @@ export function Home(){
       </nav>
     </div>
     <Reveal className="wrap contacts">
-      <div><span className="kicker">{studio}</span><p>{site.address}</p></div>
+      <div><span className="kicker">{studio}</span><p>{site.address}</p><PhoneLink studio/></div>
       <div><span className="kicker">{ui.contact}</span><p>{site.contactPerson} · <PhoneLink plain/></p><ContactActions/></div>
       <Link to={paths.conference}><span className="kicker">{ui.next}</span><p>{e.shortDate} · {e.hotel}</p>
         <span className="textLink">{e.name}<ArrowUpRight/></span></Link>
