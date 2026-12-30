@@ -15,7 +15,7 @@ function pageEntries(): Plugin {
       const template = String(index.source)
       const business = JSON.stringify({
         '@context':'https://schema.org','@type':'LocalBusiness', name:site.studioName,
-        address:site.address, telephone:site.phoneHref.slice(4),
+        address:site.address, telephone:site.studioPhone.phoneHref.slice(4),
       })
       for (const [path, [title, description]] of Object.entries(meta)) {
         const image = path === paths.conference ? conference.media.hero : site.hero
@@ -33,4 +33,9 @@ function pageEntries(): Plugin {
     },
   }
 }
-export default defineConfig({ base:'/pearl/', plugins:[react(), tailwindcss(), pageEntries()] })
+export default defineConfig({
+  base:'/pearl/', plugins:[react(), tailwindcss(), pageEntries()],
+  build:{rolldownOptions:{output:{codeSplitting:{
+    groups:[{name:'catalog-data',test:/catalog\.json$/}],
+  }}}},
+})
