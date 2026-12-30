@@ -3,14 +3,17 @@ import { useCart } from '../context/CartContext'
 import { cartText, itemDetails } from '../data/cart'
 import { useState } from 'react'
 import { ArrowUpRight, ArrowRight, Search, RotateCcw } from 'lucide-react'
-import { catalogCategories as categories, catalogItems as items, catalogText as t, type CatalogItem } from '../data/catalog'
+import { catalogCategories as categories, catalogItems as items, catalogText as t, previewFrame, type CatalogItem } from '../data/catalog'
 import { contact, rubles } from '../data/site'
 import { ContactActions, Panel } from '../components/Common'
 
 const category=(item:CatalogItem)=>categories.find(c=>c.id===item.categoryId)?.title
 const price=(item:CatalogItem)=>item.price===null?t.ask:rubles(item.price)
-function Photo({item,lazy=false}:{item:CatalogItem;lazy?:boolean}){
-  return <span className="productImage">{item.image?<img src={item.image} alt={item.title} loading={lazy?'lazy':'eager'}/>:t.noImage}</span>
+function Photo({item,lazy=false,preview=false}:{item:CatalogItem;lazy?:boolean;preview?:boolean}){
+  return <span className="productImage">{item.image
+    ? <img src={item.image} alt={item.title} loading={lazy?'lazy':'eager'}
+        style={preview ? previewFrame(item.slug) : undefined}/>
+    : t.noImage}</span>
 }
 function Product({item,close}:{item:CatalogItem;close:()=>void}){
   const {show}=useCart()
@@ -47,10 +50,10 @@ export function Catalog(){
     <div className="products">{results.map((item,i)=>
       <article key={item.id} className="productRow">
       <button className="product" onClick={()=>select(item)} aria-haspopup="dialog">
-        <Photo item={item} lazy={i>=4}/>
+        <Photo item={item} preview lazy={i>=4}/>
         <span className="category">{category(item)}</span>
         <strong>{item.title}</strong><span className="note">{itemDetails(item)}</span>
-        <span className="buy"><span className="price">{price(item)}</span><span>{t.more}<ArrowRight/></span></span>
+        <span className="buy"><span className={item.price===null?"price priceOnRequest":"price"}>{price(item)}</span><span>{t.more}<ArrowRight/></span></span>
       </button>
       <CartControl item={item}/>
       </article>)}</div>
