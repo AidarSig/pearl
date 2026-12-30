@@ -40,6 +40,8 @@ for (const el of $('.js-product[data-product-url]').toArray()) {
     id, slug, title: card.find('.js-product-name').text().trim(),
     categoryId: card.attr('data-product-part-uid'),
     description: saved?.description ?? null,
+    usage: saved?.usage ?? null, ingredients: saved?.ingredients ?? null,
+    precautions: saved?.precautions ?? null, variants: saved?.variants ?? [],
     shortNote: card.find('.js-product-descr').text().trim() || saved?.shortNote || null,
     volume: variants.length ? variants.map(v => v + ' мл').join(' / ') : saved?.volume ?? null,
     sku: card.attr('data-product-sku') || saved?.sku || null,
