@@ -37,7 +37,10 @@ export function Layout({children}:{children:ReactNode}) {
     <footer><div className="wrap foot">
       <div><Brand/><p>{site.studioName}</p></div>
       <nav><Link to="/">{ui.home}</Link>{navigation.map(n=><Link key={n.to} to={n.to}>{n.full}</Link>)}</nav>
-      <address>{site.address}<br/>{site.contactPerson}<br/><PhoneLink plain/></address>
+      <address>{site.address}
+        <div>{ui.studio}<PhoneLink plain studio/></div>
+        <div>{site.contactPerson}<PhoneLink plain/></div>
+      </address>
       <button aria-label={ui.backTop} onClick={()=>window.scrollTo(0,0)}><ArrowUp/></button>
     </div></footer>
     <Cart/>

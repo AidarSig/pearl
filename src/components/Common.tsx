@@ -31,8 +31,9 @@ export function Panel({title,children,close,menu=false}:{
     </motion.div>
   </dialog>
 }
-export function PhoneLink({plain=false}:{plain?:boolean}) {
-  return <a className="phone" href={site.phoneHref}>{!plain && <Phone size={17}/>}{site.phoneDisplay}</a>
+export function PhoneLink({plain=false,studio=false}:{plain?:boolean;studio?:boolean}) {
+  const phone=studio?site.studioPhone:site
+  return <a className="phone" href={phone.phoneHref}>{!plain && <Phone size={17}/>}{phone.phoneDisplay}</a>
 }
 export function ContactActions({label=ui.call as string}) {
   const [notice,setNotice] = useState('')
