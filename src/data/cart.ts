@@ -1,4 +1,4 @@
-import { catalogItems, type CatalogItem } from './catalog'
+import { orderItems, type CatalogItem } from './catalog'
 import { rubles, site } from './site'
 
 export const cartKey = 'pearl_cart_v1'
@@ -26,7 +26,7 @@ export const cartText = {
 
 export type CartEntry = {itemId:string; quantity:number}
 export type CartLine = {item:CatalogItem; quantity:number}
-const products = new Map(catalogItems.map(item=>[item.id,item]))
+const products = new Map(orderItems.map(item=>[item.id,item]))
 export function parseCart(source:string|null):CartEntry[] {
   try {
     const data:unknown = JSON.parse(source ?? '[]')
